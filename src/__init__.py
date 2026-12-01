@@ -1,0 +1,1 @@
+"""GameA source package."""

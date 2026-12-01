@@ -1,0 +1,467 @@
+[
+  {
+    "id": "weird_food",
+    "name": "Weird Food",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 20,
+    "unique": false,
+    "tags": ["consumable"],
+    "modifiers": [
+      { "stat": "consumable_heal", "value": 2, "op": "add" },
+      { "stat": "dodge", "value": -2, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "gentle_alien",
+    "name": "Gentle Alien",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 30,
+    "unique": false,
+    "tags": ["damage", "max_hp"],
+    "modifiers": [
+      { "stat": "max_hp", "value": 2, "op": "add" },
+      { "stat": "damage_pct", "value": 5, "op": "add" },
+      { "stat": "enemy_count_pct", "value": 5, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "coupon",
+    "name": "Coupon",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 15,
+    "unique": false,
+    "max_stacks": 5,
+    "tags": ["economy"],
+    "modifiers": [
+      { "stat": "shop_price_pct", "value": -5, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 22,
+    "unique": false,
+    "tags": ["attack_speed"],
+    "modifiers": [
+      { "stat": "attack_speed", "value": 10, "op": "add" },
+      { "stat": "damage_pct", "value": -2, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "plant",
+    "name": "Plant",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 24,
+    "unique": false,
+    "tags": ["regen"],
+    "modifiers": [
+      { "stat": "hp_regen", "value": 3, "op": "add" },
+      { "stat": "life_steal", "value": -1, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "helmet",
+    "name": "Helmet",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 22,
+    "unique": false,
+    "tags": ["armor"],
+    "modifiers": [
+      { "stat": "armor", "value": 2, "op": "add" },
+      { "stat": "speed", "value": -2, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "feather",
+    "name": "Feather",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 24,
+    "unique": false,
+    "tags": ["dodge", "speed"],
+    "modifiers": [
+      { "stat": "dodge", "value": 5, "op": "add" },
+      { "stat": "speed", "value": 3, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "glasses",
+    "name": "Glasses",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 18,
+    "unique": false,
+    "tags": ["range", "crit"],
+    "modifiers": [
+      { "stat": "range", "value": 25, "op": "add" },
+      { "stat": "crit_chance", "value": 3, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "boxing_glove",
+    "name": "Boxing Glove",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 18,
+    "unique": false,
+    "tags": ["knockback", "melee"],
+    "modifiers": [
+      { "stat": "knockback", "value": 5, "op": "add" },
+      { "stat": "melee_damage", "value": 1, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "lumberjack_shirt",
+    "name": "Lumberjack Shirt",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 18,
+    "unique": true,
+    "tags": ["trees"],
+    "modifiers": [
+      { "stat": "max_hp", "value": 2, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_lumberjack_shirt", "params": {} }
+    ]
+  },
+  {
+    "id": "alien_worm",
+    "name": "Alien Worm",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 20,
+    "unique": false,
+    "tags": ["max_hp", "regen"],
+    "modifiers": [
+      { "stat": "max_hp", "value": 3, "op": "add" },
+      { "stat": "hp_regen", "value": 2, "op": "add" },
+      { "stat": "consumable_heal", "value": -1, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "tree_seed",
+    "name": "Tree",
+    "pack": "base",
+    "tier": 1,
+    "base_price": 20,
+    "unique": false,
+    "tags": ["trees", "luck"],
+    "modifiers": [
+      { "stat": "luck", "value": 5, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_extra_trees", "params": { "trees": 1 } }
+    ]
+  },
+  {
+    "id": "scared_sausage",
+    "name": "Scared Sausage",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 32,
+    "unique": false,
+    "tags": ["elemental", "burn"],
+    "modifiers": [
+      { "stat": "elemental_damage", "value": 2, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_burn_on_hit", "params": { "chance": 0.25, "base_dps": 3, "duration": 3.0 } }
+    ]
+  },
+  {
+    "id": "landmines",
+    "name": "Landmines",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 34,
+    "unique": false,
+    "tags": ["engineering", "explosive"],
+    "modifiers": [
+      { "stat": "engineering", "value": 2, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_spawn_landmine", "params": { "interval": 10.0 } }
+    ]
+  },
+  {
+    "id": "rip_and_tear",
+    "name": "Rip and Tear",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 40,
+    "unique": false,
+    "tags": ["explosive", "melee"],
+    "modifiers": [
+      { "stat": "melee_damage", "value": 2, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_explode_on_kill", "params": { "chance": 0.35, "radius": 115, "base_damage": 12 } }
+    ]
+  },
+  {
+    "id": "plastic_explosive",
+    "name": "Plastic Explosive",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 38,
+    "unique": false,
+    "tags": ["explosive"],
+    "modifiers": [
+      { "stat": "explosion_size_pct", "value": 25, "op": "add" },
+      { "stat": "explosion_damage_pct", "value": 15, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "turret_kit",
+    "name": "Pocket Turret",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 36,
+    "unique": false,
+    "tags": ["engineering"],
+    "modifiers": [
+      { "stat": "engineering", "value": 2, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "wrench_spawn_turret", "params": { "turret_tier": 1 } }
+    ]
+  },
+  {
+    "id": "tractor",
+    "name": "Tractor",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 42,
+    "unique": false,
+    "tags": ["harvesting"],
+    "modifiers": [
+      { "stat": "harvesting", "value": 25, "op": "add" },
+      { "stat": "damage_pct", "value": -5, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "piggy_bank",
+    "name": "Piggy Bank",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 35,
+    "unique": true,
+    "tags": ["economy"],
+    "modifiers": [],
+    "hooks": [
+      { "hook_id": "item_piggy_bank", "params": { "interest_pct": 20 } }
+    ]
+  },
+  {
+    "id": "cyberball",
+    "name": "Cyberball",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 38,
+    "unique": false,
+    "tags": ["luck"],
+    "modifiers": [
+      { "stat": "luck", "value": 5, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_cyberball", "params": { "chance": 0.25, "luck_scale": 0.35 } }
+    ]
+  },
+  {
+    "id": "spicy_sauce",
+    "name": "Spicy Sauce",
+    "pack": "base",
+    "tier": 2,
+    "base_price": 36,
+    "unique": false,
+    "tags": ["consumable", "explosive"],
+    "modifiers": [
+      { "stat": "max_hp", "value": 3, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_spicy_sauce", "params": { "radius": 135, "hp_scale": 1.0 } }
+    ]
+  },
+  {
+    "id": "adrenaline",
+    "name": "Adrenaline",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 60,
+    "unique": false,
+    "tags": ["dodge", "healing"],
+    "modifiers": [
+      { "stat": "dodge", "value": 5, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_adrenaline", "params": { "chance": 0.5, "heal": 5 } }
+    ]
+  },
+  {
+    "id": "bandana",
+    "name": "Bandana",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 68,
+    "unique": false,
+    "tags": ["pierce", "ranged"],
+    "modifiers": [
+      { "stat": "pierce", "value": 1, "op": "add" },
+      { "stat": "damage_pct", "value": -5, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "vampire_fang",
+    "name": "Vampire Fang",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 62,
+    "unique": false,
+    "tags": ["life_steal"],
+    "modifiers": [
+      { "stat": "life_steal", "value": 8, "op": "add" },
+      { "stat": "max_hp", "value": 4, "op": "add" },
+      { "stat": "hp_regen", "value": -2, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "silver_bullet",
+    "name": "Silver Bullet",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 58,
+    "unique": false,
+    "tags": ["boss", "damage"],
+    "modifiers": [
+      { "stat": "damage_pct", "value": 5, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_silver_bullet", "params": { "boss_damage_pct": 25 } }
+    ]
+  },
+  {
+    "id": "hunting_trophy",
+    "name": "Hunting Trophy",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 56,
+    "unique": false,
+    "tags": ["crit", "economy"],
+    "modifiers": [
+      { "stat": "crit_chance", "value": 5, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_hunting_trophy", "params": { "chance": 0.33, "bonus_materials": 1 } }
+    ]
+  },
+  {
+    "id": "tentacle",
+    "name": "Tentacle",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 52,
+    "unique": false,
+    "tags": ["crit", "healing"],
+    "modifiers": [
+      { "stat": "crit_chance", "value": 4, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_tentacle", "params": { "chance": 0.25, "heal": 1 } }
+    ]
+  },
+  {
+    "id": "pocket_factory",
+    "name": "Pocket Factory",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 66,
+    "unique": true,
+    "tags": ["engineering", "trees"],
+    "modifiers": [
+      { "stat": "engineering", "value": 3, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_pocket_factory", "params": {} }
+    ]
+  },
+  {
+    "id": "medkit",
+    "name": "Medkit",
+    "pack": "base",
+    "tier": 3,
+    "base_price": 64,
+    "unique": false,
+    "tags": ["regen", "max_hp"],
+    "modifiers": [
+      { "stat": "hp_regen", "value": 10, "op": "add" },
+      { "stat": "luck", "value": -5, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "ricochet",
+    "name": "Ricochet",
+    "pack": "base",
+    "tier": 4,
+    "base_price": 95,
+    "unique": false,
+    "tags": ["bounce", "ranged"],
+    "modifiers": [
+      { "stat": "bounce", "value": 1, "op": "add" },
+      { "stat": "damage_pct", "value": -15, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "retromation_hoodie",
+    "name": "Retromation's Hoodie",
+    "pack": "base",
+    "tier": 4,
+    "base_price": 98,
+    "unique": true,
+    "tags": ["dodge", "attack_speed"],
+    "modifiers": [
+      { "stat": "attack_speed", "value": 35, "op": "add" },
+      { "stat": "dodge", "value": 10, "op": "add" },
+      { "stat": "ranged_damage", "value": -2, "op": "add" }
+    ],
+    "hooks": []
+  },
+  {
+    "id": "giant_belt",
+    "name": "Giant's Belt",
+    "pack": "base",
+    "tier": 4,
+    "base_price": 105,
+    "unique": true,
+    "tags": ["crit", "damage"],
+    "modifiers": [
+      { "stat": "crit_chance", "value": 10, "op": "add" },
+      { "stat": "damage_pct", "value": 20, "op": "add" },
+      { "stat": "max_hp", "value": 8, "op": "add" }
+    ],
+    "hooks": []
+  }
+]

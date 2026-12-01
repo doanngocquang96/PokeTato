@@ -1,0 +1,336 @@
+[
+  {
+    "id": "pistol",
+    "name": "Pistol",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["gun"],
+    "scaling": { "ranged_damage": 1.0 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 12, "cooldown": 1.2, "range": 400, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 15, "base_price": 15 },
+      { "tier": 2, "base_damage": 20, "cooldown": 1.1, "range": 400, "crit_multiplier": 2.0, "crit_chance_bonus": 10, "knockback": 15, "base_price": 30 },
+      { "tier": 3, "base_damage": 35, "cooldown": 1.0, "range": 420, "crit_multiplier": 2.0, "crit_chance_bonus": 15, "knockback": 15, "base_price": 60 },
+      { "tier": 4, "base_damage": 60, "cooldown": 0.9, "range": 450, "crit_multiplier": 2.0, "crit_chance_bonus": 20, "knockback": 20, "base_price": 120 }
+    ]
+  },
+  {
+    "id": "smg",
+    "name": "SMG",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["gun"],
+    "scaling": { "ranged_damage": 0.5 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 4, "cooldown": 0.17, "range": 380, "crit_multiplier": 1.5, "crit_chance_bonus": 1, "knockback": 0, "base_price": 18 },
+      { "tier": 2, "base_damage": 6, "cooldown": 0.15, "range": 390, "crit_multiplier": 1.5, "crit_chance_bonus": 2, "knockback": 0, "base_price": 36 },
+      { "tier": 3, "base_damage": 9, "cooldown": 0.13, "range": 400, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 0, "base_price": 72 },
+      { "tier": 4, "base_damage": 14, "cooldown": 0.11, "range": 420, "crit_multiplier": 1.5, "crit_chance_bonus": 5, "knockback": 0, "base_price": 140 }
+    ]
+  },
+  {
+    "id": "shotgun",
+    "name": "Double Barrel Shotgun",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["gun"],
+    "scaling": { "ranged_damage": 0.8 },
+    "passive_modifiers": [],
+    "hooks": [
+      { "hook_id": "weapon_multi_pellet", "params": { "pellets": 4, "spread_deg": 24 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 5, "cooldown": 1.30, "range": 330, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 10, "base_price": 20 },
+      { "tier": 2, "base_damage": 9, "cooldown": 1.20, "range": 340, "crit_multiplier": 2.0, "crit_chance_bonus": 4, "knockback": 10, "base_price": 40 },
+      { "tier": 3, "base_damage": 15, "cooldown": 1.10, "range": 355, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 12, "base_price": 78 },
+      { "tier": 4, "base_damage": 26, "cooldown": 0.98, "range": 370, "crit_multiplier": 2.0, "crit_chance_bonus": 6, "knockback": 14, "base_price": 150 }
+    ]
+  },
+  {
+    "id": "revolver",
+    "name": "Revolver",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["gun", "precise"],
+    "scaling": { "ranged_damage": 1.2 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 18, "cooldown": 1.15, "range": 440, "crit_multiplier": 2.2, "crit_chance_bonus": 10, "knockback": 12, "base_price": 18 },
+      { "tier": 2, "base_damage": 30, "cooldown": 1.05, "range": 450, "crit_multiplier": 2.2, "crit_chance_bonus": 14, "knockback": 12, "base_price": 36 },
+      { "tier": 3, "base_damage": 50, "cooldown": 0.95, "range": 465, "crit_multiplier": 2.3, "crit_chance_bonus": 18, "knockback": 14, "base_price": 72 },
+      { "tier": 4, "base_damage": 85, "cooldown": 0.85, "range": 490, "crit_multiplier": 2.5, "crit_chance_bonus": 22, "knockback": 16, "base_price": 142 }
+    ]
+  },
+  {
+    "id": "slingshot",
+    "name": "Slingshot",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["primitive"],
+    "scaling": { "ranged_damage": 1.0 },
+    "passive_modifiers": [
+      { "stat": "bounce", "value": 1, "op": "add" }
+    ],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 10, "cooldown": 1.15, "range": 380, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 8, "base_price": 16 },
+      { "tier": 2, "base_damage": 18, "cooldown": 1.05, "range": 395, "crit_multiplier": 2.0, "crit_chance_bonus": 4, "knockback": 8, "base_price": 32 },
+      { "tier": 3, "base_damage": 30, "cooldown": 0.95, "range": 415, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 10, "base_price": 64 },
+      { "tier": 4, "base_damage": 52, "cooldown": 0.85, "range": 440, "crit_multiplier": 2.0, "crit_chance_bonus": 6, "knockback": 12, "base_price": 128 }
+    ]
+  },
+  {
+    "id": "shuriken",
+    "name": "Shuriken",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["precise"],
+    "scaling": { "melee_damage": 0.7 },
+    "passive_modifiers": [
+      { "stat": "bounce", "value": 1, "op": "add" }
+    ],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 6, "cooldown": 0.75, "range": 350, "crit_multiplier": 1.75, "crit_chance_bonus": 15, "knockback": 0, "base_price": 16 },
+      { "tier": 2, "base_damage": 11, "cooldown": 0.68, "range": 360, "crit_multiplier": 1.85, "crit_chance_bonus": 20, "knockback": 0, "base_price": 32 },
+      { "tier": 3, "base_damage": 19, "cooldown": 0.62, "range": 375, "crit_multiplier": 2.0, "crit_chance_bonus": 25, "knockback": 0, "base_price": 64 },
+      { "tier": 4, "base_damage": 34, "cooldown": 0.55, "range": 390, "crit_multiplier": 2.2, "crit_chance_bonus": 30, "knockback": 0, "base_price": 128 }
+    ]
+  },
+  {
+    "id": "stick",
+    "name": "Stick",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["primitive"],
+    "scaling": { "melee_damage": 1.0 },
+    "passive_modifiers": [],
+    "hooks": [
+      { "hook_id": "stick_bonus_per_stick", "params": { "damage_per_copy": 4 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 8, "cooldown": 0.95, "range": 175, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 12 },
+      { "tier": 2, "base_damage": 16, "cooldown": 0.90, "range": 175, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 25 },
+      { "tier": 3, "base_damage": 28, "cooldown": 0.85, "range": 175, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 50 },
+      { "tier": 4, "base_damage": 48, "cooldown": 0.80, "range": 175, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 100 }
+    ]
+  },
+  {
+    "id": "spear",
+    "name": "Spear",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["primitive"],
+    "scaling": { "melee_damage": 1.0 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 16, "cooldown": 1.25, "range": 250, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 10, "base_price": 17 },
+      { "tier": 2, "base_damage": 28, "cooldown": 1.18, "range": 270, "crit_multiplier": 2.0, "crit_chance_bonus": 4, "knockback": 10, "base_price": 34 },
+      { "tier": 3, "base_damage": 48, "cooldown": 1.10, "range": 290, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 12, "base_price": 68 },
+      { "tier": 4, "base_damage": 84, "cooldown": 1.00, "range": 320, "crit_multiplier": 2.0, "crit_chance_bonus": 6, "knockback": 14, "base_price": 136 }
+    ]
+  },
+  {
+    "id": "knife",
+    "name": "Knife",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["precise", "blade"],
+    "scaling": { "melee_damage": 0.8 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 6, "cooldown": 0.85, "range": 150, "crit_multiplier": 2.5, "crit_chance_bonus": 20, "knockback": 2, "base_price": 15 },
+      { "tier": 2, "base_damage": 12, "cooldown": 0.80, "range": 150, "crit_multiplier": 3.0, "crit_chance_bonus": 25, "knockback": 2, "base_price": 30 },
+      { "tier": 3, "base_damage": 22, "cooldown": 0.75, "range": 155, "crit_multiplier": 3.5, "crit_chance_bonus": 30, "knockback": 2, "base_price": 60 },
+      { "tier": 4, "base_damage": 38, "cooldown": 0.70, "range": 160, "crit_multiplier": 4.0, "crit_chance_bonus": 35, "knockback": 2, "base_price": 120 }
+    ]
+  },
+  {
+    "id": "sword",
+    "name": "Heavy Sword",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["blade", "heavy"],
+    "scaling": { "melee_damage": 1.25 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 24, "cooldown": 1.45, "range": 200, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 18, "base_price": 22 },
+      { "tier": 2, "base_damage": 42, "cooldown": 1.35, "range": 210, "crit_multiplier": 2.0, "crit_chance_bonus": 6, "knockback": 20, "base_price": 44 },
+      { "tier": 3, "base_damage": 72, "cooldown": 1.25, "range": 220, "crit_multiplier": 2.0, "crit_chance_bonus": 8, "knockback": 22, "base_price": 86 },
+      { "tier": 4, "base_damage": 125, "cooldown": 1.12, "range": 235, "crit_multiplier": 2.2, "crit_chance_bonus": 10, "knockback": 24, "base_price": 168 }
+    ]
+  },
+  {
+    "id": "fist",
+    "name": "Fist",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["unarmed"],
+    "scaling": { "melee_damage": 1.0 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 8, "cooldown": 0.72, "range": 140, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 14, "base_price": 13 },
+      { "tier": 2, "base_damage": 15, "cooldown": 0.67, "range": 145, "crit_multiplier": 1.5, "crit_chance_bonus": 4, "knockback": 16, "base_price": 26 },
+      { "tier": 3, "base_damage": 26, "cooldown": 0.62, "range": 150, "crit_multiplier": 1.5, "crit_chance_bonus": 5, "knockback": 18, "base_price": 52 },
+      { "tier": 4, "base_damage": 46, "cooldown": 0.56, "range": 160, "crit_multiplier": 1.5, "crit_chance_bonus": 6, "knockback": 20, "base_price": 104 }
+    ]
+  },
+  {
+    "id": "claw",
+    "name": "Claw",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["unarmed", "precise"],
+    "scaling": { "melee_damage": 0.8, "attack_speed": 0.2 },
+    "passive_modifiers": [],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 7, "cooldown": 0.68, "range": 145, "crit_multiplier": 2.0, "crit_chance_bonus": 15, "knockback": 4, "base_price": 16 },
+      { "tier": 2, "base_damage": 13, "cooldown": 0.63, "range": 150, "crit_multiplier": 2.1, "crit_chance_bonus": 18, "knockback": 4, "base_price": 32 },
+      { "tier": 3, "base_damage": 23, "cooldown": 0.58, "range": 155, "crit_multiplier": 2.2, "crit_chance_bonus": 22, "knockback": 4, "base_price": 64 },
+      { "tier": 4, "base_damage": 40, "cooldown": 0.52, "range": 165, "crit_multiplier": 2.5, "crit_chance_bonus": 26, "knockback": 4, "base_price": 128 }
+    ]
+  },
+  {
+    "id": "wrench",
+    "name": "Wrench",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["tool"],
+    "scaling": { "melee_damage": 1.0 },
+    "passive_modifiers": [
+      { "stat": "engineering", "value": 1, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "wrench_spawn_turret", "params": { "turret_tier": 1 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 10, "cooldown": 1.25, "range": 160, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 18 },
+      { "tier": 2, "base_damage": 18, "cooldown": 1.20, "range": 160, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 36 },
+      { "tier": 3, "base_damage": 30, "cooldown": 1.15, "range": 160, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 72 },
+      { "tier": 4, "base_damage": 50, "cooldown": 1.10, "range": 160, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 144 }
+    ]
+  },
+  {
+    "id": "screwdriver",
+    "name": "Screwdriver",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["tool"],
+    "scaling": { "melee_damage": 0.8, "engineering": 0.5 },
+    "passive_modifiers": [
+      { "stat": "engineering", "value": 1, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_spawn_landmine", "params": { "interval": 11.0 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 8, "cooldown": 1.05, "range": 150, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 16 },
+      { "tier": 2, "base_damage": 15, "cooldown": 0.98, "range": 155, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 32 },
+      { "tier": 3, "base_damage": 26, "cooldown": 0.92, "range": 160, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 64 },
+      { "tier": 4, "base_damage": 44, "cooldown": 0.85, "range": 165, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 5, "base_price": 128 }
+    ]
+  },
+  {
+    "id": "pruner",
+    "name": "Pruner",
+    "pack": "base",
+    "attack_kind": "melee",
+    "tags": ["support"],
+    "scaling": { "melee_damage": 0.8 },
+    "passive_modifiers": [
+      { "stat": "harvesting", "value": 3, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "item_extra_trees", "params": { "trees": 1 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 8, "cooldown": 1.00, "range": 165, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 15 },
+      { "tier": 2, "base_damage": 15, "cooldown": 0.94, "range": 170, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 30 },
+      { "tier": 3, "base_damage": 26, "cooldown": 0.88, "range": 175, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 60 },
+      { "tier": 4, "base_damage": 44, "cooldown": 0.82, "range": 180, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 120 }
+    ]
+  },
+  {
+    "id": "wand",
+    "name": "Wand",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["elemental"],
+    "scaling": { "elemental_damage": 1.0 },
+    "passive_modifiers": [],
+    "hooks": [
+      { "hook_id": "weapon_burn_on_hit", "params": { "base_dps": 4, "duration": 3.5 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 5, "cooldown": 0.85, "range": 360, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 3, "base_price": 16 },
+      { "tier": 2, "base_damage": 8, "cooldown": 0.78, "range": 380, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 3, "base_price": 32 },
+      { "tier": 3, "base_damage": 14, "cooldown": 0.70, "range": 400, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 3, "base_price": 64 },
+      { "tier": 4, "base_damage": 24, "cooldown": 0.62, "range": 430, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 3, "base_price": 128 }
+    ]
+  },
+  {
+    "id": "taser",
+    "name": "Taser",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["elemental", "support"],
+    "scaling": { "elemental_damage": 0.8 },
+    "passive_modifiers": [
+      { "stat": "speed", "value": 3, "op": "add" }
+    ],
+    "hooks": [
+      { "hook_id": "weapon_multi_pellet", "params": { "pellets": 2, "spread_deg": 14 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 6, "cooldown": 0.90, "range": 270, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 6, "base_price": 16 },
+      { "tier": 2, "base_damage": 11, "cooldown": 0.84, "range": 285, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 6, "base_price": 32 },
+      { "tier": 3, "base_damage": 18, "cooldown": 0.78, "range": 300, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 64 },
+      { "tier": 4, "base_damage": 30, "cooldown": 0.70, "range": 320, "crit_multiplier": 1.5, "crit_chance_bonus": 3, "knockback": 8, "base_price": 128 }
+    ]
+  },
+  {
+    "id": "rocket_launcher",
+    "name": "Rocket Launcher",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["heavy", "explosive"],
+    "scaling": { "ranged_damage": 1.0 },
+    "passive_modifiers": [],
+    "hooks": [
+      { "hook_id": "weapon_explosive_hit", "params": { "radius": 110 } }
+    ],
+    "tiers": [
+      { "tier": 1, "base_damage": 28, "cooldown": 1.85, "range": 480, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 22, "base_price": 32 },
+      { "tier": 2, "base_damage": 45, "cooldown": 1.70, "range": 500, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 24, "base_price": 62 },
+      { "tier": 3, "base_damage": 75, "cooldown": 1.55, "range": 520, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 26, "base_price": 115 },
+      { "tier": 4, "base_damage": 125, "cooldown": 1.35, "range": 550, "crit_multiplier": 2.0, "crit_chance_bonus": 5, "knockback": 30, "base_price": 210 }
+    ]
+  },
+  {
+    "id": "medical_gun",
+    "name": "Medical Gun",
+    "pack": "base",
+    "attack_kind": "ranged",
+    "tags": ["medical", "gun"],
+    "scaling": { "ranged_damage": 1.0 },
+    "passive_modifiers": [
+      { "stat": "life_steal", "value": 8, "op": "add" }
+    ],
+    "hooks": [],
+    "tiers": [
+      { "tier": 1, "base_damage": 10, "cooldown": 0.95, "range": 400, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 4, "base_price": 18 },
+      { "tier": 2, "base_damage": 18, "cooldown": 0.88, "range": 410, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 4, "base_price": 36 },
+      { "tier": 3, "base_damage": 30, "cooldown": 0.80, "range": 420, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 4, "base_price": 72 },
+      { "tier": 4, "base_damage": 52, "cooldown": 0.72, "range": 440, "crit_multiplier": 2.0, "crit_chance_bonus": 3, "knockback": 4, "base_price": 144 }
+    ]
+  }
+]

@@ -1,0 +1,221 @@
+[
+  {
+    "id": "well_rounded",
+    "name": "Well Rounded",
+    "pack": "base",
+    "description": "Balanced starter (+5 Max HP, +5% Speed, +8 Harvesting).",
+    "modifiers": [
+      { "stat": "max_hp", "value": 5, "op": "add" },
+      { "stat": "speed", "value": 5, "op": "add" },
+      { "stat": "harvesting", "value": 8, "op": "add" }
+    ],
+    "starting_weapon_choices": ["pistol", "stick", "knife", "wrench"],
+    "hooks": []
+  },
+  {
+    "id": "brawler",
+    "name": "Brawler",
+    "pack": "base",
+    "description": "Unarmed specialist (+50% Atk Spd, +15% Dodge, -50 Range).",
+    "modifiers": [
+      { "stat": "attack_speed", "value": 50, "op": "add" },
+      { "stat": "dodge", "value": 15, "op": "add" },
+      { "stat": "range", "value": -50, "op": "add" }
+    ],
+    "starting_weapon_choices": ["fist", "claw"],
+    "hooks": []
+  },
+  {
+    "id": "crazy",
+    "name": "Crazy",
+    "pack": "base",
+    "description": "Precise crit master (+100 Range, +25% Atk Spd, -30% Dodge, -10 Eng).",
+    "modifiers": [
+      { "stat": "range", "value": 100, "op": "add" },
+      { "stat": "attack_speed", "value": 25, "op": "add" },
+      { "stat": "crit_chance", "value": 15, "op": "add" },
+      { "stat": "dodge", "value": -30, "op": "add" }
+    ],
+    "starting_weapon_choices": ["knife", "claw", "shuriken"],
+    "hooks": []
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "pack": "base",
+    "description": "Long-range glass cannon (+50 Range, +5 Ranged Dmg, -5 Max HP).",
+    "modifiers": [
+      { "stat": "range", "value": 50, "op": "add" },
+      { "stat": "ranged_damage", "value": 5, "op": "add" },
+      { "stat": "max_hp", "value": -5, "op": "add" }
+    ],
+    "starting_weapon_choices": ["pistol", "smg", "shotgun", "revolver"],
+    "hooks": []
+  },
+  {
+    "id": "mage",
+    "name": "Mage",
+    "pack": "base",
+    "description": "Elemental caster (+8 Elemental Dmg, -50% Melee & Ranged).",
+    "modifiers": [
+      { "stat": "elemental_damage", "value": 8, "op": "add" },
+      { "stat": "melee_damage", "value": -5, "op": "add" },
+      { "stat": "ranged_damage", "value": -5, "op": "add" }
+    ],
+    "starting_weapon_choices": ["wand", "taser"],
+    "hooks": []
+  },
+  {
+    "id": "chunky",
+    "name": "Chunky",
+    "pack": "base",
+    "description": "Heavy tank (+20 Max HP, +3 Armor, -10% Speed, -50% Life Steal).",
+    "modifiers": [
+      { "stat": "max_hp", "value": 20, "op": "add" },
+      { "stat": "armor", "value": 3, "op": "add" },
+      { "stat": "speed", "value": -10, "op": "add" },
+      { "stat": "consumable_heal", "value": 3, "op": "add" }
+    ],
+    "starting_weapon_choices": ["stick", "sword", "spear"],
+    "hooks": []
+  },
+  {
+    "id": "mutant",
+    "name": "Mutant",
+    "pack": "base",
+    "description": "Hyper-leveler (+200% XP Gain, +50% Shop Prices).",
+    "modifiers": [
+      { "stat": "xp_gain_pct", "value": 200, "op": "add" },
+      { "stat": "shop_price_pct", "value": 50, "op": "add" }
+    ],
+    "starting_weapon_choices": ["pistol", "stick", "smg"],
+    "hooks": []
+  },
+  {
+    "id": "loud",
+    "name": "Loud",
+    "pack": "base",
+    "description": "Swarm hunter (+30% Damage, +50% Enemies, +3 Harvesting).",
+    "modifiers": [
+      { "stat": "damage_pct", "value": 30, "op": "add" },
+      { "stat": "enemy_count_pct", "value": 50, "op": "add" },
+      { "stat": "harvesting", "value": 3, "op": "add" }
+    ],
+    "starting_weapon_choices": ["smg", "shotgun", "sword", "spear"],
+    "hooks": []
+  },
+  {
+    "id": "lucky",
+    "name": "Lucky",
+    "pack": "base",
+    "description": "+100 Luck; picking up Materials zaps random enemies (-60% Atk Spd).",
+    "modifiers": [
+      { "stat": "luck", "value": 100, "op": "add" },
+      { "stat": "attack_speed", "value": -60, "op": "add" }
+    ],
+    "starting_weapon_choices": ["stick", "slingshot", "pistol"],
+    "hooks": [
+      { "hook_id": "lucky_pickup_damage", "params": { "chance": 0.75, "luck_scale": 0.25 } }
+    ]
+  },
+  {
+    "id": "multitasker",
+    "name": "Multitasker",
+    "pack": "base",
+    "description": "Can equip up to 12 weapons at once (+20% Damage, -5% Dmg per weapon).",
+    "modifiers": [
+      { "stat": "weapon_slots", "value": 12, "op": "override" },
+      { "stat": "damage_pct", "value": 20, "op": "add" }
+    ],
+    "starting_weapon_choices": ["stick", "pistol", "smg"],
+    "hooks": [
+      { "hook_id": "multitasker_penalty", "params": { "penalty_per_weapon": -5 } }
+    ]
+  },
+  {
+    "id": "one_armed",
+    "name": "One-Armed",
+    "pack": "base",
+    "description": "Can only hold 1 weapon, but gains +200% Attack Speed & +50% Damage.",
+    "modifiers": [
+      { "stat": "weapon_slots", "value": 1, "op": "override" },
+      { "stat": "attack_speed", "value": 200, "op": "add" },
+      { "stat": "damage_pct", "value": 50, "op": "add" }
+    ],
+    "starting_weapon_choices": ["shotgun", "smg", "pistol", "sword"],
+    "hooks": []
+  },
+  {
+    "id": "bull",
+    "name": "Bull",
+    "pack": "base",
+    "description": "Cannot equip weapons; explodes violently on taking damage.",
+    "modifiers": [
+      { "stat": "weapon_slots", "value": 0, "op": "override" },
+      { "stat": "max_hp", "value": 20, "op": "add" },
+      { "stat": "hp_regen", "value": 15, "op": "add" }
+    ],
+    "starting_weapon_choices": [],
+    "hooks": [
+      { "hook_id": "bull_explode_on_damage", "params": { "radius": 195, "damage_scale": 3.0 } }
+    ]
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "pack": "base",
+    "description": "Turret & Landmine specialist (+10 Engineering, clustered structures).",
+    "modifiers": [
+      { "stat": "engineering", "value": 10, "op": "add" },
+      { "stat": "damage_pct", "value": -50, "op": "add" }
+    ],
+    "starting_weapon_choices": ["wrench", "screwdriver"],
+    "hooks": [
+      { "hook_id": "engineer_spawn_turrets_close", "params": {} }
+    ]
+  },
+  {
+    "id": "pacifist",
+    "name": "Pacifist",
+    "pack": "base",
+    "description": "Gains Materials & XP for every surviving enemy at wave end (-100% Dmg).",
+    "modifiers": [
+      { "stat": "damage_pct", "value": -100, "op": "add" },
+      { "stat": "speed", "value": 10, "op": "add" },
+      { "stat": "dodge", "value": 10, "op": "add" },
+      { "stat": "knockback", "value": 15, "op": "add" }
+    ],
+    "starting_weapon_choices": ["pruner", "fist", "stick"],
+    "hooks": [
+      { "hook_id": "pacifist_end_wave_bonus", "params": { "materials_per_enemy": 0.65 } }
+    ]
+  },
+  {
+    "id": "demon",
+    "name": "Demon",
+    "pack": "base",
+    "description": "Spends Max HP instead of Materials in the Shop (+10 Max HP).",
+    "modifiers": [
+      { "stat": "max_hp", "value": 10, "op": "add" }
+    ],
+    "starting_weapon_choices": ["pistol", "stick", "wand"],
+    "hooks": [
+      { "hook_id": "demon_shop_uses_hp", "params": { "materials_per_hp": 13 } }
+    ]
+  },
+  {
+    "id": "arms_dealer",
+    "name": "Arms Dealer",
+    "pack": "base",
+    "description": "All weapons are destroyed at wave end! Shop prices -50%, +30 Harvesting.",
+    "modifiers": [
+      { "stat": "shop_price_pct", "value": -50, "op": "add" },
+      { "stat": "harvesting", "value": 30, "op": "add" },
+      { "stat": "damage_pct", "value": 15, "op": "add" }
+    ],
+    "starting_weapon_choices": ["pistol", "stick", "shotgun"],
+    "hooks": [
+      { "hook_id": "arms_dealer_destroy_weapons", "params": {} }
+    ]
+  }
+]
