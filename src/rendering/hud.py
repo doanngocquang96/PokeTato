@@ -242,12 +242,103 @@ class GameHUD:
         self._draw_dim_backdrop(surface)
         w = surface.get_width()
         h = surface.get_height()
-        title = self._font_lg.render("PAUSED", True, (255, 255, 255))
-        sub = self._font_md.render(
-            "P/ESC: Resume  |  C: Codex  |  A: Accessibility  |  Q: Menu", True, (200, 210, 225)
+
+        panel_w = min(980, w - 60)
+        panel_h = min(560, h - 60)
+        px = (w - panel_w) // 2
+        py = (h - panel_h) // 2
+        panel = pygame.Rect(px, py, panel_w, panel_h)
+        pygame.draw.rect(surface, (18, 22, 34), panel, border_radius=12)
+        pygame.draw.rect(surface, (115, 165, 230), panel, width=2, border_radius=12)
+
+        title = self._font_lg.render("PAUSED", True, (245, 212, 125))
+        surface.blit(title, (px + (panel_w - title.get_width()) // 2, py + 18))
+
+        sub = self._font_sm.render(
+            "[P / ESC] Resume   |   [C] Codex   |   [A] Accessibility   |   [Q] Main Menu",
+            True,
+            (130, 240, 170),
         )
-        surface.blit(title, ((w - title.get_width()) // 2, h // 2 - 42))
-        surface.blit(sub, ((w - sub.get_width()) // 2, h // 2 + 16))
+        surface.blit(sub, (px + (panel_w - sub.get_width()) // 2, py + 64))
+
+        pygame.draw.line(
+            surface, (62, 74, 98), (px + 24, py + 92), (px + panel_w - 24, py + 92), 1
+        )
+
+        left_sections: list[tuple[str, list[tuple[str, str]]]] = [
+            (
+                "IN-GAME CONTROLS",
+                [
+                    ("WASD / Arrows / Stick", "Move character"),
+                    ("Hold LMB / R-Stick", "Manual aim"),
+                    ("Right Click (RMB)", "Toggle manual aim"),
+                    ("P / ESC", "Pause / Resume"),
+                ],
+            ),
+            (
+                "SHOP / CRATE / LEVEL UP",
+                [
+                    ("1 - 4 / Click", "Buy / Pick / Take-Recycle"),
+                    ("R", "Reroll Shop / Level Up"),
+                    ("B / BAN Button", "Ban item for current run"),
+                    ("Click Weapon", "Select to Combine / Sell"),
+                    ("ENTER / SPACE", "Start Next Wave"),
+                ],
+            ),
+        ]
+
+        right_sections: list[tuple[str, list[tuple[str, str]]]] = [
+            (
+                "MENU & END SCREENS",
+                [
+                    ("LEFT / RIGHT", "Switch Character (Menu)"),
+                    ("UP / DOWN", "Select Danger 0-5 (Menu)"),
+                    ("C / P / A", "Codex / Profiles / Access."),
+                    ("R", "Resume Saved Run (Menu)"),
+                    ("T / E", "Retry Wave / Endless Mode"),
+                ],
+            ),
+            (
+                "DEV / TEST HOTKEYS",
+                [
+                    ("F3", "Toggle Debug HUD"),
+                    ("F4", "Spawn +50 Enemies"),
+                    ("F5", "Toggle Hitboxes & Grid"),
+                    ("F6", "Toggle Godmode"),
+                    ("F7", "Skip to end of Wave"),
+                    ("F8", "Jump to Wave 20 Boss"),
+                    ("F9", "Unlock All (Menu)"),
+                    ("F10", "Add +10,000 Materials"),
+                ],
+            ),
+        ]
+
+        col_w = (panel_w - 64) // 2
+        self._draw_hotkey_column(surface, px + 24, py + 108, col_w, left_sections)
+        self._draw_hotkey_column(surface, px + 40 + col_w, py + 108, col_w, right_sections)
+
+    def _draw_hotkey_column(
+        self,
+        surface: pygame.Surface,
+        x: int,
+        start_y: int,
+        col_w: int,
+        sections: list[tuple[str, list[tuple[str, str]]]],
+    ) -> None:
+        y = start_y
+        for header, rows in sections:
+            hdr_s = self._font_sm.render(header, True, (130, 200, 255))
+            surface.blit(hdr_s, (x, y))
+            y += 22
+            pygame.draw.line(surface, (48, 56, 76), (x, y), (x + col_w, y), 1)
+            y += 8
+            for key_label, desc in rows:
+                k_s = self._font_sm.render(key_label, True, (250, 218, 115))
+                d_s = self._font_sm.render(desc, True, (220, 226, 238))
+                surface.blit(k_s, (x + 4, y))
+                surface.blit(d_s, (x + col_w - d_s.get_width() - 4, y))
+                y += 23
+            y += 14
 
     def draw_game_over(
         self, surface: pygame.Surface, world: World, *, can_retry_wave: bool
