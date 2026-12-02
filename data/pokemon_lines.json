@@ -1,0 +1,313 @@
+[
+  {
+    "id": "fire_charmander",
+    "label": "Fire · Pyromancer",
+    "types": ["fire"],
+    "default_move": "flamethrower",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 4, "name": "Charmander", "move_slots": 6, "hurtbox": 6,
+       "stats": {"elemental_damage": 3, "attack_speed": 5},
+       "passive": "Đòn đánh gây Bỏng nhẹ", "hooks": ["burn_on_hit"]},
+      {"stage": 2, "min_level": 10, "pid": 5, "name": "Charmeleon", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 12, "elemental_damage": 8, "attack_speed": 12, "speed": 6},
+       "passive": "Lửa lan sang quái xung quanh", "hooks": ["burn_on_hit", "burn_spread"]},
+      {"stage": 3, "min_level": 20, "pid": 6, "name": "Charizard", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 28, "elemental_damage": 18, "damage_pct": 15, "speed": 14},
+       "passive": "Bay vượt vũng axit/hố, quái cháy chết phát nổ", "hooks": ["burn_on_hit", "burn_spread", "flying", "burn_explode"]}
+    ]
+  },
+  {
+    "id": "water_squirtle",
+    "label": "Water · Ranger Tank",
+    "types": ["water"],
+    "default_move": "hydro_pump",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 7, "name": "Squirtle", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 8, "armor": 3, "ranged_damage": 2},
+       "passive": "Tăng Giáp & Đẩy lùi", "hooks": ["knockback_bonus"]},
+      {"stage": 2, "min_level": 10, "pid": 8, "name": "Wartortle", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 22, "armor": 6, "ranged_damage": 7, "range": 20},
+       "passive": "Đạn tầm xa xuyên +1 mục tiêu", "hooks": ["knockback_bonus", "pierce_plus_1"]},
+      {"stage": 3, "min_level": 20, "pid": 9, "name": "Blastoise", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 45, "armor": 12, "ranged_damage": 16, "damage_pct": 12},
+       "passive": "Pháo nước trên mai tự khai hỏa theo Giáp", "hooks": ["knockback_bonus", "pierce_plus_1", "shell_cannon"]}
+    ]
+  },
+  {
+    "id": "grass_bulbasaur",
+    "label": "Grass · Farmer Healer",
+    "types": ["grass"],
+    "default_move": "bullet_seed",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 1, "name": "Bulbasaur", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 6, "hp_regen": 3, "harvesting": 10},
+       "passive": "Tăng hồi máu & tỷ lệ rơi Trái cây", "hooks": ["extra_berries"]},
+      {"stage": 2, "min_level": 10, "pid": 2, "name": "Ivysaur", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 18, "hp_regen": 6, "harvesting": 22, "life_steal": 5},
+       "passive": "Nhặt trái lúc đầy máu +2 Harvesting", "hooks": ["extra_berries", "overheal_harvest"]},
+      {"stage": 3, "min_level": 20, "pid": 3, "name": "Venusaur", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 38, "hp_regen": 12, "harvesting": 40, "elemental_damage": 12},
+       "passive": "Tỏa phấn độc rút máu quái xung quanh", "hooks": ["extra_berries", "overheal_harvest", "poison_aura"]}
+    ]
+  },
+  {
+    "id": "fighting_machop",
+    "label": "Fighting · 8-Orb Brawler",
+    "types": ["fighting"],
+    "default_move": "mach_punch",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 66, "name": "Machop", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 6, "melee_damage": 4, "armor": 1},
+       "passive": "Chuyên cận chiến, sát thương tay cực mạnh", "hooks": ["melee_specialist"]},
+      {"stage": 2, "min_level": 10, "pid": 67, "name": "Machoke", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 20, "melee_damage": 10, "attack_speed": 18, "armor": 3},
+       "passive": "+18% tốc đánh cận chiến & tầm quét rộng", "hooks": ["melee_specialist"]},
+      {"stage": 3, "min_level": 20, "pid": 68, "name": "Machamp", "move_slots": 8, "hurtbox": 7,
+       "stats": {"max_hp": 42, "melee_damage": 20, "attack_speed": 25, "armor": 6},
+       "passive": "4 TAY: Mở rộng lên 8 Ô Chiêu thức!", "hooks": ["melee_specialist", "four_arms"]}
+    ]
+  },
+  {
+    "id": "rock_larvitar",
+    "label": "Rock/Dark · Sandstorm Tank",
+    "types": ["rock_steel"],
+    "default_move": "iron_tail",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 246, "name": "Larvitar", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 10, "armor": 4, "melee_damage": 2},
+       "passive": "Giáp cứng, chịu đòn tốt", "hooks": ["thorns_small"]},
+      {"stage": 2, "min_level": 10, "pid": 247, "name": "Pupitar", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 26, "armor": 10, "speed": -8, "damage_pct": 10},
+       "passive": "Vỏ kén siêu cứng, bị đánh nổ sóng xung kích", "hooks": ["thorns_blast"]},
+      {"stage": 3, "min_level": 20, "pid": 248, "name": "Tyranitar", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 55, "armor": 14, "melee_damage": 18, "damage_pct": 20, "speed": 6},
+       "passive": "Bão cát gây sát thương liên tục quanh thân", "hooks": ["thorns_blast", "sandstorm_aura"]}
+    ]
+  },
+  {
+    "id": "dragon_gible",
+    "label": "Dragon · Speedy Lifesteal",
+    "types": ["dragon"],
+    "default_move": "dragon_claw",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 443, "name": "Gible", "move_slots": 6, "hurtbox": 6,
+       "stats": {"speed": 8, "life_steal": 6, "melee_damage": 3},
+       "passive": "Tốc chạy & hút máu cao", "hooks": ["speed_to_dmg"]},
+      {"stage": 2, "min_level": 10, "pid": 444, "name": "Gabite", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 14, "speed": 15, "life_steal": 12, "melee_damage": 9, "crit_chance": 8},
+       "passive": "Tốc chạy chuyển hóa thêm % Sát thương", "hooks": ["speed_to_dmg"]},
+      {"stage": 3, "min_level": 20, "pid": 445, "name": "Garchomp", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 32, "speed": 24, "life_steal": 20, "melee_damage": 18, "crit_chance": 18},
+       "passive": "Chí mạng gây chảy máu & tăng tốc cực đại", "hooks": ["speed_to_dmg", "bleed_crit"]}
+    ]
+  },
+  {
+    "id": "dragon_dratini",
+    "label": "Dragon · Late-Game Carry",
+    "types": ["dragon"],
+    "default_move": "dragon_claw",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 147, "name": "Dratini", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": -2, "xp_gain": 25},
+       "passive": "+25% XP Gain để tiến hóa cực sớm", "hooks": ["fast_evo"]},
+      {"stage": 2, "min_level": 10, "pid": 148, "name": "Dragonair", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 16, "damage_pct": 12, "attack_speed": 12, "speed": 10, "xp_gain": 25},
+       "passive": "Tăng đều toàn bộ chỉ số chiến đấu", "hooks": ["fast_evo"]},
+      {"stage": 3, "min_level": 20, "pid": 149, "name": "Dragonite", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 42, "damage_pct": 28, "attack_speed": 22, "armor": 8, "speed": 18, "melee_damage": 10, "ranged_damage": 10, "elemental_damage": 10},
+       "passive": "Bùng nổ toàn diện mọi chỉ số + Bay vượt địa hình", "hooks": ["fast_evo", "flying"]}
+    ]
+  },
+  {
+    "id": "electric_pichu",
+    "label": "Electric · Lightning Speed",
+    "types": ["electric"],
+    "default_move": "thunderbolt",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 172, "name": "Pichu", "move_slots": 6, "hurtbox": 5,
+       "stats": {"max_hp": -4, "speed": 14, "attack_speed": 15, "dodge": 10},
+       "passive": "Nhỏ gọn, cực nhanh & tốc đánh cao", "hooks": ["static_spark"]},
+      {"stage": 2, "min_level": 10, "pid": 25, "name": "Pikachu", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 8, "speed": 20, "attack_speed": 25, "dodge": 18, "elemental_damage": 7},
+       "passive": "Đòn đánh kích hoạt tia sét nảy thêm mục tiêu", "hooks": ["static_spark", "chain_spark"]},
+      {"stage": 3, "min_level": 20, "pid": 26, "name": "Raichu", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 22, "speed": 26, "attack_speed": 40, "dodge": 25, "elemental_damage": 16},
+       "passive": "Tốc đánh cực đại, sét nảy làm chậm quái", "hooks": ["static_spark", "chain_spark", "paralyze_slow"]}
+    ]
+  },
+  {
+    "id": "water_froakie",
+    "label": "Water/Ninja · Crit Assassin",
+    "types": ["water", "slash"],
+    "default_move": "water_shuriken",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 656, "name": "Froakie", "move_slots": 6, "hurtbox": 6,
+       "stats": {"crit_chance": 10, "range": 25, "speed": 8},
+       "passive": "Chí mạng & tầm đánh xa", "hooks": ["crit_hunter"]},
+      {"stage": 2, "min_level": 10, "pid": 657, "name": "Frogadier", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 10, "crit_chance": 20, "range": 45, "speed": 16, "ranged_damage": 8},
+       "passive": "Đạn tự có +1 Xuyên & tăng tốc đánh", "hooks": ["crit_hunter", "pierce_plus_1"]},
+      {"stage": 3, "min_level": 20, "pid": 658, "name": "Greninja", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 22, "crit_chance": 35, "range": 65, "speed": 26, "ranged_damage": 18, "attack_speed": 20},
+       "passive": "Diệt quái cộng dồn Tốc đánh trong Wave", "hooks": ["crit_hunter", "pierce_plus_1", "battle_bond"]}
+    ]
+  },
+  {
+    "id": "grass_treecko",
+    "label": "Grass/Blade · Dodge Crit",
+    "types": ["grass", "slash"],
+    "default_move": "leaf_blade",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 252, "name": "Treecko", "move_slots": 6, "hurtbox": 6,
+       "stats": {"dodge": 10, "speed": 10, "crit_chance": 8},
+       "passive": "Linh hoạt, ưu tiên nhóm chiêu Slash", "hooks": ["blade_master"]},
+      {"stage": 2, "min_level": 10, "pid": 253, "name": "Grovyle", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 10, "dodge": 22, "speed": 18, "crit_chance": 18, "melee_damage": 8},
+       "passive": "Né tránh cao & tốc độ chém cực nhanh", "hooks": ["blade_master"]},
+      {"stage": 3, "min_level": 20, "pid": 254, "name": "Sceptile", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 24, "dodge": 35, "speed": 26, "crit_chance": 30, "melee_damage": 16, "attack_speed": 25},
+       "passive": "Né đòn thành công lập tức tung kiếm lá chí mạng!", "hooks": ["blade_master", "dodge_counter"]}
+    ]
+  },
+  {
+    "id": "ghost_gastly",
+    "label": "Ghost/Curse · Shadow Dodge",
+    "types": ["ghost_dark"],
+    "default_move": "shadow_ball",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 92, "name": "Gastly", "move_slots": 6, "hurtbox": 5,
+       "stats": {"max_hp": -6, "dodge": 25, "curse": 5, "elemental_damage": 3},
+       "passive": "Giới hạn Né tránh lên 75%, tăng chỉ số Curse", "hooks": ["ghost_dodge_cap", "curse_scaling"]},
+      {"stage": 2, "min_level": 10, "pid": 93, "name": "Haunter", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": -2, "dodge": 40, "curse": 12, "elemental_damage": 10, "life_steal": 8},
+       "passive": "Chiêu Shadow mạnh hơn +25%, hút máu ma quái", "hooks": ["ghost_dodge_cap", "curse_scaling", "flying"]},
+      {"stage": 3, "min_level": 20, "pid": 94, "name": "Gengar", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 8, "dodge": 55, "curse": 24, "elemental_damage": 20, "damage_pct": 22},
+       "passive": "Hào quang Bóng tối tự rút máu quái xung quanh", "hooks": ["ghost_dodge_cap", "curse_scaling", "flying", "shadow_aura"]}
+    ]
+  },
+  {
+    "id": "psychic_ralts",
+    "label": "Psychic · Branching Evo!",
+    "types": ["psychic", "slash"],
+    "default_move": "psybeam",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 280, "name": "Ralts", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": -2, "elemental_damage": 3, "melee_damage": 3},
+       "passive": "Lv 20 rẽ nhánh Gardevoir (Phép) hoặc Gallade (Cận chiến)", "hooks": ["psychic_sense"]},
+      {"stage": 2, "min_level": 10, "pid": 281, "name": "Kirlia", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 10, "elemental_damage": 8, "melee_damage": 8, "dodge": 10},
+       "passive": "Tăng cả Phép & Cận chiến trước mốc rẽ nhánh Lv 20", "hooks": ["psychic_sense"]},
+      {"stage": 3, "min_level": 20, "branch_id": "gardevoir", "branch_condition": "elemental_gte_melee",
+       "pid": 282, "name": "Gardevoir", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 22, "elemental_damage": 22, "range": 55, "attack_speed": 20},
+       "passive": "Hố đen Tâm linh hút gom & nổ sát thương phép!", "hooks": ["psychic_sense", "black_hole"]},
+      {"stage": 3, "min_level": 20, "branch_id": "gallade", "branch_condition": "melee_gt_elemental",
+       "pid": 475, "name": "Gallade", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 26, "melee_damage": 22, "crit_chance": 30, "speed": 18},
+       "passive": "Kiếm sĩ Tâm linh: cận chiến siêu chí mạng!", "hooks": ["psychic_sense", "gallade_crit"]}
+    ]
+  },
+  {
+    "id": "psychic_abra",
+    "label": "Psychic · Glass Cannon",
+    "types": ["psychic"],
+    "default_move": "psybeam",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 63, "name": "Abra", "move_slots": 3, "hurtbox": 5,
+       "stats": {"max_hp": -6, "damage_pct": 45, "attack_speed": 45, "elemental_damage": 5},
+       "passive": "Chỉ 3 ô chiêu nhưng sát thương & tốc đánh cực khủng", "hooks": ["glass_cannon"]},
+      {"stage": 2, "min_level": 10, "pid": 64, "name": "Kadabra", "move_slots": 3, "hurtbox": 6,
+       "stats": {"max_hp": 0, "damage_pct": 75, "attack_speed": 65, "elemental_damage": 12},
+       "passive": "Tự dịch chuyển an toàn khi sắp trúng đòn chí tử", "hooks": ["glass_cannon", "emergency_teleport"]},
+      {"stage": 3, "min_level": 20, "pid": 65, "name": "Alakazam", "move_slots": 3, "hurtbox": 6,
+       "stats": {"max_hp": 6, "damage_pct": 120, "attack_speed": 90, "elemental_damage": 24},
+       "passive": "Siêu trí tuệ: bùng nổ sát thương & tốc đánh gấp đôi!", "hooks": ["glass_cannon", "emergency_teleport"]}
+    ]
+  },
+  {
+    "id": "mecha_magnemite",
+    "label": "Mecha/Steel · Engineer",
+    "types": ["electric", "trap"],
+    "default_move": "magnet_pod",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 81, "name": "Magnemite", "move_slots": 6, "hurtbox": 6,
+       "stats": {"engineering": 6, "pickup_range": 45, "armor": 2, "evolution_align": 3},
+       "passive": "Chuyên Ụ súng & hút vật liệu cực xa (Nhánh Mecha +)", "hooks": ["flying", "mecha_path"]},
+      {"stage": 2, "min_level": 10, "pid": 82, "name": "Magneton", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 14, "engineering": 14, "pickup_range": 75, "armor": 5, "evolution_align": 6},
+       "passive": "Tự sinh thêm Ụ điện từ trường mỗi Wave", "hooks": ["flying", "mecha_path", "bonus_turret"]},
+      {"stage": 3, "min_level": 20, "pid": 462, "name": "Magnezone", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 32, "engineering": 26, "pickup_range": 110, "armor": 10, "evolution_align": 10},
+       "passive": "Toàn bộ ụ triệu hồi bắn đạn xuyên & tăng tốc bắn!", "hooks": ["flying", "mecha_path", "bonus_turret", "overclock_turrets"]}
+    ]
+  },
+  {
+    "id": "steel_beldum",
+    "label": "Steel/Psychic · Cyborg",
+    "types": ["rock_steel", "trap"],
+    "default_move": "stealth_rock",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 374, "name": "Beldum", "move_slots": 4, "hurtbox": 6,
+       "stats": {"max_hp": 8, "armor": 6, "melee_damage": 4, "engineering": 4},
+       "passive": "4 ô đầu game nhưng Giáp thép rất cao", "hooks": ["flying", "cyborg_link"]},
+      {"stage": 2, "min_level": 10, "pid": 375, "name": "Metang", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 24, "armor": 10, "melee_damage": 10, "engineering": 10},
+       "passive": "Mở đủ 6 ô, cộng thêm Engineering theo Giáp", "hooks": ["flying", "cyborg_link"]},
+      {"stage": 3, "min_level": 20, "pid": 376, "name": "Metagross", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 48, "armor": 16, "melee_damage": 18, "engineering": 20, "damage_pct": 15},
+       "passive": "Định kỳ phóng tên lửa dẫn đường vào mục tiêu mạnh nhất", "hooks": ["cyborg_link", "homing_missiles"]}
+    ]
+  },
+  {
+    "id": "mutation_deino",
+    "label": "Mutation/Dark · Hydra",
+    "types": ["dragon", "ghost_dark"],
+    "default_move": "shadow_ball",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 633, "name": "Deino", "move_slots": 6, "hurtbox": 6,
+       "stats": {"damage_pct": 15, "evolution_align": -3, "max_hp": 4},
+       "passive": "Nhánh Mutation (-): sát thương hung hãn", "hooks": ["mutation_path"]},
+      {"stage": 2, "min_level": 10, "pid": 634, "name": "Zweilous", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 16, "damage_pct": 28, "attack_speed": 18, "evolution_align": -6},
+       "passive": "2 ĐẦU: Vũ khí bắn thêm đạn phụ!", "hooks": ["mutation_path", "extra_proj_1"]},
+      {"stage": 3, "min_level": 20, "pid": 635, "name": "Hydreigon", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 36, "damage_pct": 45, "attack_speed": 30, "evolution_align": -10},
+       "passive": "3 ĐẦU: Bắn 3 luồng đồng thời + Bay vượt địa hình!", "hooks": ["mutation_path", "extra_proj_2", "flying"]}
+    ]
+  },
+  {
+    "id": "glitch_porygon",
+    "label": "Glitch · Lucky Economy",
+    "types": ["psychic"],
+    "default_move": "psybeam",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 137, "name": "Porygon", "move_slots": 6, "hurtbox": 6,
+       "stats": {"luck": 20, "harvesting": 12},
+       "passive": "Giảm giá Reroll Shop & tăng Luck", "hooks": ["cheap_reroll"]},
+      {"stage": 2, "min_level": 10, "pid": 233, "name": "Porygon2", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 14, "luck": 45, "harvesting": 28, "armor": 4},
+       "passive": "Lãi suất +15% vật liệu giữ lại cuối mỗi Wave", "hooks": ["cheap_reroll", "saver_interest"]},
+      {"stage": 3, "min_level": 20, "pid": 474, "name": "Porygon-Z", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 22, "luck": 80, "harvesting": 45, "damage_pct": 25, "attack_speed": 25},
+       "passive": "GLITCH: Tỷ lệ ra đồ Tier IV siêu cao & nổ sát thương ảo!", "hooks": ["cheap_reroll", "saver_interest", "glitch_surge"]}
+    ]
+  },
+  {
+    "id": "healer_happiny",
+    "label": "Healer/Tank · Egg Bomb",
+    "types": ["grass", "blast"],
+    "default_move": "leech_seed",
+    "stages": [
+      {"stage": 1, "min_level": 1, "pid": 440, "name": "Happiny", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 14, "hp_regen": 5, "luck": 10},
+       "passive": "Máu dày & hồi phục nhanh", "hooks": ["extra_berries"]},
+      {"stage": 2, "min_level": 10, "pid": 113, "name": "Chansey", "move_slots": 6, "hurtbox": 6,
+       "stats": {"max_hp": 45, "hp_regen": 12, "armor": 4, "luck": 20},
+       "passive": "Siêu Max HP & hồi phục liên tục", "hooks": ["extra_berries"]},
+      {"stage": 3, "min_level": 20, "pid": 242, "name": "Blissey", "move_slots": 6, "hurtbox": 7,
+       "stats": {"max_hp": 95, "hp_regen": 22, "armor": 8, "luck": 35},
+       "passive": "Hồi máu vượt mức thả TRỨNG BOM nổ theo Max HP!", "hooks": ["extra_berries", "egg_bomb_overheal"]}
+    ]
+  }
+]

@@ -1,268 +1,228 @@
+"""All simulation entities for the 480x270 Pokémon x Brotato arena."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import StrEnum
-
-from src.systems.data_loader import EnemyBehavior
 
 
-class ProjectileOwner(StrEnum):
-    PLAYER = "player"
-    ENEMY = "enemy"
+@dataclass
+class MoveInstance:
+    data: dict
+    tier: int = 1
+    cursed: bool = False
+    cooldown: float = 0.0
+    recoil: float = 0.0
+    total_damage: int = 0
+
+    @property
+    def move_id(self) -> str:
+        return self.data["id"]
+
+    @property
+    def name(self) -> str:
+        return self.data["name"]
+
+    def tier_cfg(self) -> dict:
+        tiers = self.data["tiers"]
+        key = str(self.tier)
+        if key in tiers:
+            return tiers[key]
+        return next(iter(tiers.values()))
+
+    def sell_price(self) -> int:
+        base = self.tier_cfg().get("price", 18)
+        return max(6, int(base * 0.5))
 
 
-class ChargerPhase(StrEnum):
-    APPROACH = "approach"
-    WINDUP = "windup"
-    DASH = "dash"
-    RECOVER = "recover"
-
-
-class StructureKind(StrEnum):
-    TURRET = "turret"
-    LANDMINE = "landmine"
-
-
-@dataclass(slots=True)
-class SpawnTelegraph:
-    """Red X warning indicator before an enemy spawns into the arena."""
-
+@dataclass
+class Player:
+    line_data: dict
+    stage_data: dict
     x: float
     y: float
-    enemy_id: str
-    radius: float
-    remaining_time: float = 0.85
-    duration: float = 0.85
+    hp: float = 24.0
+    xp: float = 0.0
+    level: int = 1
+    materials: int = 35
+    dir_idx: int = 0
+    walk_phase: float = 0.0
+    invuln_timer: float = 0.0
+    hit_flash: float = 0.0
+    evo_flash: float = 0.0
+    lifesteal_cd: float = 0.0
+    regen_accum: float = 0.0
+    teleport_cd: float = 0.0
+    passive_timer: float = 0.0
+    wave_kill_bonus: int = 0
+    moves: list[MoveInstance] = field(default_factory=list)
+    items: list[dict] = field(default_factory=list)
+    upgrade_mods: dict[str, int] = field(default_factory=dict)
+    banned_ids: set[str] = field(default_factory=set)
+    everstone: bool = False
+    pending_levels: int = 0
+    pending_evolution: tuple[dict, dict] | None = None
+
+    @property
+    def pid(self) -> int:
+        return int(self.stage_data["pid"])
+
+    @property
+    def name(self) -> str:
+        return self.stage_data["name"]
+
+    @property
+    def move_slots(self) -> int:
+        return int(self.stage_data.get("move_slots", 6))
+
+    @property
+    def hurtbox(self) -> float:
+        return float(self.stage_data.get("hurtbox", 6))
+
+    @property
+    def hooks(self) -> set[str]:
+        return set(self.stage_data.get("hooks", []))
+
+    def xp_needed(self) -> float:
+        # Tuned so a player naturally hits Lv 10 around Wave 8-9 and Lv 20 around Wave 17-19!
+        return float(10 + (self.level - 1) * 7 + int((self.level - 1) ** 1.25))
 
 
-@dataclass(slots=True)
+@dataclass
 class Enemy:
-    """Active enemy entity in the simulation."""
-
-    entity_id: int
-    template_id: str
+    enemy_id: str
     name: str
-    behavior: EnemyBehavior
+    ai: str
     x: float
     y: float
-    radius: float
     hp: float
     max_hp: float
     damage: float
     speed: float
-    material_drop: int
+    radius: float
+    xp: int
+    mat: int
+    cursed: bool = False
+    is_boss: bool = False
+    is_elite: bool = False
+    hit_flash: float = 0.0
+    shoot_cd: float = 1.6
+    charge_cd: float = 2.4
+    charge_vx: float = 0.0
+    charge_vy: float = 0.0
+    charge_timer: float = 0.0
+    burn_timer: float = 0.0
+    burn_dps: float = 0.0
+    slow_timer: float = 0.0
+    poison_timer: float = 0.0
     vx: float = 0.0
     vy: float = 0.0
-    knockback_vx: float = 0.0
-    knockback_vy: float = 0.0
-    hit_flash_timer: float = 0.0
-    ai_timer: float = 0.0
-    charger_phase: ChargerPhase = ChargerPhase.APPROACH
-    charge_dir_x: float = 0.0
-    charge_dir_y: float = 0.0
-    # Elemental Burning DoT state
-    burn_dps: float = 0.0
-    burn_remaining: float = 0.0
-    burn_tick_timer: float = 0.0
-    burn_owner_player_id: int | None = None
-    is_boss_or_elite: bool = False
-    alive: bool = True
 
 
-@dataclass(slots=True)
+@dataclass
 class Projectile:
-    """Pooled projectile for both player ranged weapons, turrets, and enemy shooters."""
-
-    entity_id: int = 0
-    owner: ProjectileOwner = ProjectileOwner.PLAYER
-    owner_player_id: int | None = None
-    weapon_instance_id: str | None = None
-    x: float = 0.0
-    y: float = 0.0
-    vx: float = 0.0
-    vy: float = 0.0
-    radius: float = 5.0
-    damage: float = 1.0
-    is_crit: bool = False
+    x: float
+    y: float
+    vx: float
+    vy: float
+    damage: float
+    color: tuple[int, int, int]
+    core: tuple[int, int, int]
+    radius: float = 3.0
+    life: float = 1.2
+    from_enemy: bool = False
+    crit: bool = False
+    pierce: int = 0
+    bounces: int = 0
+    blast_r: float = 0.0
     knockback: float = 0.0
-    pierce_left: int = 0
-    bounce_left: int = 0
-    burn_dps: float = 0.0
-    burn_duration: float = 0.0
-    explosion_radius: float = 0.0
-    is_structure_shot: bool = False
-    lifetime: float = 0.0
-    hit_enemy_ids: set[int] = field(default_factory=set)
-    active: bool = False
+    status: str | None = None
+    homing: bool = False
+    boomerang: bool = False
+    return_timer: float = 0.0
+    source_move: MoveInstance | None = None
+    hit_ids: set[int] = field(default_factory=set)
 
 
-def reset_projectile(proj: Projectile) -> None:
-    proj.entity_id = 0
-    proj.owner = ProjectileOwner.PLAYER
-    proj.owner_player_id = None
-    proj.weapon_instance_id = None
-    proj.x = 0.0
-    proj.y = 0.0
-    proj.vx = 0.0
-    proj.vy = 0.0
-    proj.radius = 5.0
-    proj.damage = 1.0
-    proj.is_crit = False
-    proj.knockback = 0.0
-    proj.pierce_left = 0
-    proj.bounce_left = 0
-    proj.burn_dps = 0.0
-    proj.burn_duration = 0.0
-    proj.explosion_radius = 0.0
-    proj.is_structure_shot = False
-    proj.lifetime = 0.0
-    proj.hit_enemy_ids.clear()
-    proj.active = False
-
-
-@dataclass(slots=True)
-class MaterialDrop:
-    """Pooled collectible material orb dropped by defeated enemies."""
-
-    entity_id: int = 0
-    x: float = 0.0
-    y: float = 0.0
-    vx: float = 0.0
-    vy: float = 0.0
-    value: int = 1
-    radius: float = 6.0
-    magnet_player_id: int | None = None
-    active: bool = False
-
-
-def reset_material_drop(drop: MaterialDrop) -> None:
-    drop.entity_id = 0
-    drop.x = 0.0
-    drop.y = 0.0
-    drop.vx = 0.0
-    drop.vy = 0.0
-    drop.value = 1
-    drop.radius = 6.0
-    drop.magnet_player_id = None
-    drop.active = False
-
-
-@dataclass(slots=True)
-class TreeEntity:
-    """Destructible neutral arena tree that drops Healing Fruits and Crates."""
-
-    entity_id: int
+@dataclass
+class MeleeSlash:
     x: float
     y: float
-    radius: float = 20.0
-    hp: float = 12.0
-    max_hp: float = 12.0
-    hit_flash_timer: float = 0.0
-    alive: bool = True
+    angle: float
+    radius: float
+    color: tuple[int, int, int]
+    core: tuple[int, int, int]
+    life: float = 0.22
+    max_life: float = 0.22
+    thrust: bool = False
 
 
-@dataclass(slots=True)
-class ConsumableDrop:
-    """Healing Fruit dropped by Trees or lucky enemies."""
-
-    entity_id: int
-    x: float
-    y: float
-    heal_amount: float = 3.0
-    radius: float = 8.0
-    magnet_player_id: int | None = None
-    active: bool = True
+@dataclass
+class LightningBolt:
+    points: list[tuple[float, float]]
+    color: tuple[int, int, int]
+    life: float = 0.18
+    width: int = 2
 
 
-@dataclass(slots=True)
-class CrateDrop:
-    """Item Crate dropped by Trees, Elites, or lucky kills; opened between waves."""
-
-    entity_id: int
-    x: float
-    y: float
-    radius: float = 11.0
-    magnet_player_id: int | None = None
-    active: bool = True
-
-
-@dataclass(slots=True)
-class StructureEntity:
-    """Player-owned stationary structure (Turret or Landmine) scaling with Engineering."""
-
-    entity_id: int
-    kind: StructureKind
-    owner_player_id: int
-    x: float
-    y: float
-    radius: float = 14.0
-    tier: int = 1
-    cooldown: float = 0.0
-    aim_angle: float = 0.0
-    trigger_radius: float = 28.0
-    explosion_radius: float = 105.0
-    alive: bool = True
-
-
-@dataclass(slots=True)
-class ExplosionVfx:
-    """Short-lived AoE blast visual ring rendered in WorldRenderer."""
-
+@dataclass
+class Explosion:
     x: float
     y: float
     radius: float
-    elapsed: float = 0.0
-    duration: float = 0.24
+    color: tuple[int, int, int]
+    core: tuple[int, int, int]
+    life: float = 0.34
+    max_life: float = 0.34
 
 
-@dataclass(slots=True)
-class DamageNumber:
-    """Transient floating combat text entry consumed by the renderer."""
-
-    x: float = 0.0
-    y: float = 0.0
-    vy: float = -48.0
-    text: str = ""
-    is_crit: bool = False
-    is_player_hit: bool = False
-    is_dodge: bool = False
-    is_heal: bool = False
-    is_burn: bool = False
-    lifetime: float = 0.55
-    max_lifetime: float = 0.55
-    active: bool = False
-
-
-def reset_damage_number(num: DamageNumber) -> None:
-    num.x = 0.0
-    num.y = 0.0
-    num.vy = -48.0
-    num.text = ""
-    num.is_crit = False
-    num.is_player_hit = False
-    num.is_dodge = False
-    num.is_heal = False
-    num.is_burn = False
-    num.lifetime = 0.55
-    num.max_lifetime = 0.55
-    num.active = False
-
-
-@dataclass(slots=True)
-class MeleeThrust:
-    """Active melee stab/thrust sweep visual & hit-tracking state."""
-
-    player_id: int
-    weapon_instance_id: str
-    origin_x: float
-    origin_y: float
-    dir_x: float
-    dir_y: float
-    reach: float
-    width: float
+@dataclass
+class Structure:
+    kind: str  # "turret_magnet", "turret_seed", "mine_rock"
+    x: float
+    y: float
     damage: float
-    is_crit: bool
-    knockback: float
-    elapsed: float = 0.0
-    duration: float = 0.16
-    hit_enemy_ids: set[int] = field(default_factory=set)
+    cooldown: float
+    max_cd: float
+    range: float
+    blast_r: float = 26.0
+    source_move: MoveInstance | None = None
+
+
+@dataclass
+class Drop:
+    kind: str  # "gem", "berry", "crate", "mecha_gear"
+    x: float
+    y: float
+    value: int = 1
+    life: float = 45.0
+
+
+@dataclass
+class SpawnMarker:
+    enemy_cfg: dict
+    x: float
+    y: float
+    timer: float = 0.9
+    cursed: bool = False
+    is_elite: bool = False
+    is_boss: bool = False
+
+
+@dataclass
+class Hazard:
+    kind: str  # "acid", "hole", "black_hole"
+    x: float
+    y: float
+    rx: float
+    ry: float
+    life: float = 999.0
+    damage: float = 6.0
+
+
+@dataclass
+class FloatingText:
+    x: float
+    y: float
+    text: str
+    color: tuple[int, int, int]
+    life: float = 0.65
+    crit: bool = False

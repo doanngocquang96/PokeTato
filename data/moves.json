@@ -1,0 +1,330 @@
+[
+  {
+    "id": "flamethrower",
+    "name": "Flamethrower",
+    "tags": ["fire"],
+    "pattern": "beam_stream",
+    "color": [249, 115, 22],
+    "core": [254, 240, 138],
+    "icon": "fire",
+    "scaling": {"elemental_damage": 0.9},
+    "status": "burn",
+    "tiers": {
+      "1": {"dmg": 7,  "cd": 0.32, "range": 105, "crit": 0.05, "crit_m": 1.5, "pierce": 3, "price": 18},
+      "2": {"dmg": 12, "cd": 0.28, "range": 118, "crit": 0.08, "crit_m": 1.6, "pierce": 4, "price": 36},
+      "3": {"dmg": 20, "cd": 0.24, "range": 130, "crit": 0.12, "crit_m": 1.75,"pierce": 5, "price": 72},
+      "4": {"dmg": 34, "cd": 0.20, "range": 145, "crit": 0.15, "crit_m": 2.0, "pierce": 7, "price": 144}
+    }
+  },
+  {
+    "id": "fire_blast",
+    "name": "Fire Blast",
+    "tags": ["fire", "blast"],
+    "pattern": "explosive_orb",
+    "color": [239, 68, 68],
+    "core": [254, 240, 138],
+    "icon": "blast",
+    "scaling": {"elemental_damage": 1.1},
+    "status": "burn",
+    "tiers": {
+      "1": {"dmg": 20, "cd": 1.45, "range": 150, "crit": 0.10, "crit_m": 1.75, "blast_r": 26, "price": 24},
+      "2": {"dmg": 34, "cd": 1.32, "range": 162, "crit": 0.12, "crit_m": 1.85, "blast_r": 32, "price": 48},
+      "3": {"dmg": 56, "cd": 1.18, "range": 175, "crit": 0.15, "crit_m": 2.0,  "blast_r": 38, "price": 96},
+      "4": {"dmg": 92, "cd": 1.02, "range": 190, "crit": 0.20, "crit_m": 2.25, "blast_r": 46, "price": 192}
+    }
+  },
+  {
+    "id": "water_shuriken",
+    "name": "Water Shuriken",
+    "tags": ["water", "slash"],
+    "pattern": "projectile_bounce",
+    "color": [56, 189, 248],
+    "core": [224, 242, 254],
+    "icon": "shuriken",
+    "scaling": {"ranged_damage": 0.75, "melee_damage": 0.4},
+    "tiers": {
+      "1": {"dmg": 9,  "cd": 0.78, "range": 155, "crit": 0.15, "crit_m": 1.75, "bounces": 1, "price": 18},
+      "2": {"dmg": 15, "cd": 0.72, "range": 168, "crit": 0.20, "crit_m": 1.9,  "bounces": 2, "price": 36},
+      "3": {"dmg": 25, "cd": 0.65, "range": 180, "crit": 0.25, "crit_m": 2.1,  "bounces": 3, "price": 72},
+      "4": {"dmg": 44, "cd": 0.56, "range": 195, "crit": 0.30, "crit_m": 2.35, "bounces": 5, "price": 144}
+    }
+  },
+  {
+    "id": "hydro_pump",
+    "name": "Hydro Pump",
+    "tags": ["water"],
+    "pattern": "laser_beam",
+    "color": [59, 130, 246],
+    "core": [224, 242, 254],
+    "icon": "water",
+    "scaling": {"ranged_damage": 0.9, "elemental_damage": 0.4},
+    "knockback": 18,
+    "tiers": {
+      "1": {"dmg": 14, "cd": 1.05, "range": 175, "crit": 0.08, "crit_m": 1.6, "pierce": 5, "price": 20},
+      "2": {"dmg": 24, "cd": 0.95, "range": 188, "crit": 0.10, "crit_m": 1.75,"pierce": 6, "price": 40},
+      "3": {"dmg": 40, "cd": 0.85, "range": 205, "crit": 0.14, "crit_m": 1.9, "pierce": 8, "price": 80},
+      "4": {"dmg": 68, "cd": 0.74, "range": 225, "crit": 0.18, "crit_m": 2.15,"pierce": 12,"price": 160}
+    }
+  },
+  {
+    "id": "bullet_seed",
+    "name": "Bullet Seed",
+    "tags": ["grass"],
+    "pattern": "smg_rapid",
+    "color": [74, 222, 128],
+    "core": [220, 252, 231],
+    "icon": "seed",
+    "scaling": {"ranged_damage": 0.55},
+    "tiers": {
+      "1": {"dmg": 5,  "cd": 0.24, "range": 145, "crit": 0.05, "crit_m": 1.5, "pierce": 0, "price": 16},
+      "2": {"dmg": 8,  "cd": 0.21, "range": 158, "crit": 0.08, "crit_m": 1.6, "pierce": 0, "price": 32},
+      "3": {"dmg": 14, "cd": 0.18, "range": 170, "crit": 0.10, "crit_m": 1.75,"pierce": 1, "price": 64},
+      "4": {"dmg": 24, "cd": 0.15, "range": 185, "crit": 0.14, "crit_m": 2.0, "pierce": 1, "price": 128}
+    }
+  },
+  {
+    "id": "leaf_blade",
+    "name": "Leaf Blade",
+    "tags": ["grass", "slash"],
+    "pattern": "melee_sweep",
+    "color": [34, 197, 94],
+    "core": [220, 252, 231],
+    "icon": "leaf",
+    "scaling": {"melee_damage": 0.85},
+    "tiers": {
+      "1": {"dmg": 10, "cd": 0.72, "range": 52, "crit": 0.22, "crit_m": 2.25, "price": 16},
+      "2": {"dmg": 17, "cd": 0.65, "range": 58, "crit": 0.28, "crit_m": 2.4,  "price": 32},
+      "3": {"dmg": 28, "cd": 0.58, "range": 64, "crit": 0.34, "crit_m": 2.6,  "price": 64},
+      "4": {"dmg": 48, "cd": 0.50, "range": 72, "crit": 0.40, "crit_m": 2.85, "price": 128}
+    }
+  },
+  {
+    "id": "thunderbolt",
+    "name": "Thunderbolt",
+    "tags": ["electric"],
+    "pattern": "chain_lightning",
+    "color": [250, 204, 21],
+    "core": [255, 255, 255],
+    "icon": "bolt",
+    "scaling": {"elemental_damage": 0.85},
+    "status": "slow",
+    "tiers": {
+      "1": {"dmg": 9,  "cd": 0.85, "range": 145, "crit": 0.10, "crit_m": 1.6, "chains": 2, "price": 18},
+      "2": {"dmg": 15, "cd": 0.78, "range": 158, "crit": 0.12, "crit_m": 1.75,"chains": 3, "price": 36},
+      "3": {"dmg": 26, "cd": 0.70, "range": 172, "crit": 0.16, "crit_m": 1.9, "chains": 4, "price": 72},
+      "4": {"dmg": 45, "cd": 0.60, "range": 190, "crit": 0.20, "crit_m": 2.15,"chains": 6, "price": 144}
+    }
+  },
+  {
+    "id": "mach_punch",
+    "name": "Mach Punch",
+    "tags": ["fighting"],
+    "pattern": "melee_thrust",
+    "color": [239, 68, 68],
+    "core": [253, 224, 71],
+    "icon": "fist",
+    "scaling": {"melee_damage": 0.9},
+    "knockback": 10,
+    "tiers": {
+      "1": {"dmg": 11, "cd": 0.58, "range": 48, "crit": 0.08, "crit_m": 1.75, "price": 15},
+      "2": {"dmg": 19, "cd": 0.52, "range": 54, "crit": 0.10, "crit_m": 1.85, "price": 30},
+      "3": {"dmg": 32, "cd": 0.46, "range": 60, "crit": 0.14, "crit_m": 2.0,  "price": 60},
+      "4": {"dmg": 54, "cd": 0.39, "range": 68, "crit": 0.18, "crit_m": 2.25, "price": 120}
+    }
+  },
+  {
+    "id": "dragon_claw",
+    "name": "Dragon Claw",
+    "tags": ["dragon", "slash"],
+    "pattern": "melee_sweep",
+    "color": [96, 165, 250],
+    "core": [254, 202, 202],
+    "icon": "claw",
+    "scaling": {"melee_damage": 1.0},
+    "tiers": {
+      "1": {"dmg": 14, "cd": 0.85, "range": 58, "crit": 0.12, "crit_m": 1.85, "price": 18},
+      "2": {"dmg": 24, "cd": 0.78, "range": 65, "crit": 0.16, "crit_m": 2.0,  "price": 36},
+      "3": {"dmg": 40, "cd": 0.70, "range": 72, "crit": 0.20, "crit_m": 2.15, "price": 72},
+      "4": {"dmg": 68, "cd": 0.62, "range": 82, "crit": 0.25, "crit_m": 2.4,  "price": 144}
+    }
+  },
+  {
+    "id": "iron_tail",
+    "name": "Iron Tail",
+    "tags": ["rock_steel", "blast"],
+    "pattern": "melee_slam",
+    "color": [148, 163, 184],
+    "core": [248, 250, 252],
+    "icon": "rock",
+    "scaling": {"melee_damage": 1.25},
+    "knockback": 22,
+    "tiers": {
+      "1": {"dmg": 22, "cd": 1.25, "range": 56, "crit": 0.08, "crit_m": 1.75, "blast_r": 24, "price": 20},
+      "2": {"dmg": 36, "cd": 1.15, "range": 62, "crit": 0.10, "crit_m": 1.9,  "blast_r": 28, "price": 40},
+      "3": {"dmg": 60, "cd": 1.05, "range": 68, "crit": 0.12, "crit_m": 2.05, "blast_r": 34, "price": 80},
+      "4": {"dmg": 98, "cd": 0.92, "range": 78, "crit": 0.16, "crit_m": 2.3,  "blast_r": 42, "price": 160}
+    }
+  },
+  {
+    "id": "rock_blast",
+    "name": "Rock Blast",
+    "tags": ["rock_steel"],
+    "pattern": "shotgun",
+    "color": [180, 145, 105],
+    "core": [226, 232, 240],
+    "icon": "rock",
+    "scaling": {"ranged_damage": 0.7},
+    "tiers": {
+      "1": {"dmg": 6,  "cd": 1.10, "range": 115, "crit": 0.06, "crit_m": 1.6, "pellets": 4, "pierce": 1, "price": 18},
+      "2": {"dmg": 10, "cd": 1.00, "range": 125, "crit": 0.08, "crit_m": 1.7, "pellets": 5, "pierce": 1, "price": 36},
+      "3": {"dmg": 17, "cd": 0.90, "range": 135, "crit": 0.10, "crit_m": 1.85,"pellets": 6, "pierce": 2, "price": 72},
+      "4": {"dmg": 28, "cd": 0.80, "range": 148, "crit": 0.14, "crit_m": 2.0, "pellets": 7, "pierce": 2, "price": 144}
+    }
+  },
+  {
+    "id": "bonemerang",
+    "name": "Bonemerang",
+    "tags": ["rock_steel", "fighting"],
+    "pattern": "boomerang",
+    "color": [241, 245, 249],
+    "core": [203, 213, 225],
+    "icon": "bone",
+    "scaling": {"ranged_damage": 0.7, "melee_damage": 0.6},
+    "tiers": {
+      "1": {"dmg": 12, "cd": 1.05, "range": 135, "crit": 0.10, "crit_m": 1.75, "pierce": 99, "price": 18},
+      "2": {"dmg": 20, "cd": 0.95, "range": 148, "crit": 0.12, "crit_m": 1.85, "pierce": 99, "price": 36},
+      "3": {"dmg": 34, "cd": 0.85, "range": 162, "crit": 0.16, "crit_m": 2.0,  "pierce": 99, "price": 72},
+      "4": {"dmg": 58, "cd": 0.74, "range": 180, "crit": 0.20, "crit_m": 2.25, "pierce": 99, "price": 144}
+    }
+  },
+  {
+    "id": "psybeam",
+    "name": "Psybeam",
+    "tags": ["psychic"],
+    "pattern": "laser_beam",
+    "color": [232, 121, 249],
+    "core": [255, 255, 255],
+    "icon": "psychic",
+    "scaling": {"elemental_damage": 1.05},
+    "tiers": {
+      "1": {"dmg": 13, "cd": 0.98, "range": 195, "crit": 0.10, "crit_m": 1.75, "pierce": 4, "price": 20},
+      "2": {"dmg": 22, "cd": 0.88, "range": 210, "crit": 0.14, "crit_m": 1.9,  "pierce": 5, "price": 40},
+      "3": {"dmg": 38, "cd": 0.78, "range": 225, "crit": 0.18, "crit_m": 2.05, "pierce": 7, "price": 80},
+      "4": {"dmg": 66, "cd": 0.68, "range": 245, "crit": 0.22, "crit_m": 2.3,  "pierce": 10,"price": 160}
+    }
+  },
+  {
+    "id": "shadow_ball",
+    "name": "Shadow Ball",
+    "tags": ["ghost_dark", "blast"],
+    "pattern": "explosive_orb",
+    "color": [168, 85, 247],
+    "core": [243, 232, 255],
+    "icon": "shadow",
+    "scaling": {"elemental_damage": 0.95},
+    "status": "curse",
+    "tiers": {
+      "1": {"dmg": 14, "cd": 1.05, "range": 155, "crit": 0.10, "crit_m": 1.75, "blast_r": 22, "price": 20},
+      "2": {"dmg": 24, "cd": 0.95, "range": 168, "crit": 0.14, "crit_m": 1.9,  "blast_r": 26, "price": 40},
+      "3": {"dmg": 42, "cd": 0.85, "range": 182, "crit": 0.18, "crit_m": 2.05, "blast_r": 32, "price": 80},
+      "4": {"dmg": 72, "cd": 0.74, "range": 198, "crit": 0.22, "crit_m": 2.3,  "blast_r": 38, "price": 160}
+    }
+  },
+  {
+    "id": "shadow_claw",
+    "name": "Shadow Claw",
+    "tags": ["ghost_dark", "slash"],
+    "pattern": "melee_sweep",
+    "color": [147, 51, 234],
+    "core": [244, 114, 182],
+    "icon": "claw",
+    "scaling": {"melee_damage": 0.85, "elemental_damage": 0.35},
+    "status": "curse",
+    "tiers": {
+      "1": {"dmg": 12, "cd": 0.75, "range": 54, "crit": 0.20, "crit_m": 2.0,  "price": 18},
+      "2": {"dmg": 20, "cd": 0.68, "range": 60, "crit": 0.25, "crit_m": 2.15, "price": 36},
+      "3": {"dmg": 34, "cd": 0.60, "range": 68, "crit": 0.30, "crit_m": 2.35, "price": 72},
+      "4": {"dmg": 58, "cd": 0.52, "range": 76, "crit": 0.36, "crit_m": 2.6,  "price": 144}
+    }
+  },
+  {
+    "id": "draco_meteor",
+    "name": "Draco Meteor",
+    "tags": ["dragon", "blast"],
+    "pattern": "meteor_strike",
+    "color": [220, 38, 38],
+    "core": [253, 224, 71],
+    "icon": "meteor",
+    "scaling": {"elemental_damage": 1.2, "melee_damage": 0.5},
+    "min_tier": 2,
+    "tiers": {
+      "2": {"dmg": 44, "cd": 1.60, "range": 190, "crit": 0.15, "crit_m": 2.0,  "blast_r": 36, "price": 56},
+      "3": {"dmg": 74, "cd": 1.40, "range": 210, "crit": 0.20, "crit_m": 2.2,  "blast_r": 44, "price": 112},
+      "4": {"dmg": 128,"cd": 1.20, "range": 230, "crit": 0.25, "crit_m": 2.5,  "blast_r": 54, "price": 224}
+    }
+  },
+  {
+    "id": "magnet_pod",
+    "name": "Magnet Pod",
+    "tags": ["electric", "trap"],
+    "pattern": "summon_turret",
+    "color": [148, 163, 184],
+    "core": [250, 204, 21],
+    "icon": "magnet",
+    "scaling": {"engineering": 1.0},
+    "tiers": {
+      "1": {"dmg": 9,  "cd": 1.0,  "range": 140, "crit": 0.05, "crit_m": 1.5, "turret_cd": 0.75, "price": 20},
+      "2": {"dmg": 15, "cd": 0.92, "range": 155, "crit": 0.08, "crit_m": 1.6, "turret_cd": 0.62, "price": 40},
+      "3": {"dmg": 25, "cd": 0.85, "range": 170, "crit": 0.10, "crit_m": 1.75,"turret_cd": 0.50, "price": 80},
+      "4": {"dmg": 42, "cd": 0.75, "range": 190, "crit": 0.14, "crit_m": 2.0, "turret_cd": 0.38, "price": 160}
+    }
+  },
+  {
+    "id": "leech_seed",
+    "name": "Leech Seed",
+    "tags": ["grass", "trap"],
+    "pattern": "summon_healer",
+    "color": [74, 222, 128],
+    "core": [254, 240, 138],
+    "icon": "seed",
+    "scaling": {"engineering": 0.85},
+    "tiers": {
+      "1": {"dmg": 7,  "cd": 1.05, "range": 130, "crit": 0.05, "crit_m": 1.5, "turret_cd": 0.90, "price": 20},
+      "2": {"dmg": 12, "cd": 0.95, "range": 145, "crit": 0.08, "crit_m": 1.6, "turret_cd": 0.78, "price": 40},
+      "3": {"dmg": 20, "cd": 0.85, "range": 160, "crit": 0.10, "crit_m": 1.75,"turret_cd": 0.64, "price": 80},
+      "4": {"dmg": 34, "cd": 0.75, "range": 175, "crit": 0.14, "crit_m": 2.0, "turret_cd": 0.50, "price": 160}
+    }
+  },
+  {
+    "id": "stealth_rock",
+    "name": "Stealth Rock",
+    "tags": ["rock_steel", "trap", "blast"],
+    "pattern": "summon_mine",
+    "color": [156, 163, 175],
+    "core": [251, 146, 60],
+    "icon": "rock",
+    "scaling": {"engineering": 1.2},
+    "tiers": {
+      "1": {"dmg": 22, "cd": 1.10, "range": 120, "crit": 0.05, "crit_m": 1.5, "blast_r": 26, "price": 18},
+      "2": {"dmg": 36, "cd": 1.00, "range": 130, "crit": 0.08, "crit_m": 1.6, "blast_r": 30, "price": 36},
+      "3": {"dmg": 58, "cd": 0.90, "range": 140, "crit": 0.10, "crit_m": 1.75,"blast_r": 36, "price": 72},
+      "4": {"dmg": 96, "cd": 0.80, "range": 155, "crit": 0.14, "crit_m": 2.0, "blast_r": 44, "price": 144}
+    }
+  },
+  {
+    "id": "aura_sphere",
+    "name": "Aura Sphere",
+    "tags": ["fighting", "blast"],
+    "pattern": "homing_orb",
+    "color": [56, 189, 248],
+    "core": [255, 255, 255],
+    "icon": "psychic",
+    "scaling": {"ranged_damage": 0.7, "elemental_damage": 0.65},
+    "tiers": {
+      "1": {"dmg": 14, "cd": 1.05, "range": 175, "crit": 0.10, "crit_m": 1.75, "blast_r": 18, "price": 20},
+      "2": {"dmg": 24, "cd": 0.95, "range": 190, "crit": 0.14, "crit_m": 1.85, "blast_r": 22, "price": 40},
+      "3": {"dmg": 40, "cd": 0.84, "range": 205, "crit": 0.18, "crit_m": 2.0,  "blast_r": 26, "price": 80},
+      "4": {"dmg": 68, "cd": 0.72, "range": 225, "crit": 0.22, "crit_m": 2.25, "blast_r": 32, "price": 160}
+    }
+  }
+]
